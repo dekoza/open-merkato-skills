@@ -7,7 +7,7 @@ preinstalled browser, or a cloud-browser account.
 
 ## Pinned release
 
-Installs are pinned to `agent-browser` **v0.38.2**; every downloaded binary is
+Installs are pinned to `agent-browser` **v0.45.0**; every downloaded binary is
 verified against the SHA-256 sums recorded in the install scripts below before
 it is executed. A binary that fails verification is deleted and the operation
 aborts. To bump the pin, update the version and the per-asset sums together —
@@ -40,7 +40,7 @@ POSIX shell (macOS, Linux, WSL2, Git Bash/MSYS):
 if command -v agent-browser >/dev/null 2>&1; then
   AGENT_BROWSER_BIN=$(command -v agent-browser)
 else
-  AGENT_BROWSER_VERSION=v0.38.2
+  AGENT_BROWSER_VERSION=v0.45.0
   CACHE_ROOT=${XDG_CACHE_HOME:-"$HOME/.cache"}
   TOOL_DIR="$CACHE_ROOT/agent-tools/agent-browser/$AGENT_BROWSER_VERSION"
   mkdir -p "$TOOL_DIR"
@@ -59,13 +59,13 @@ else
   esac
   case "$ASSET" in *unsupported*) echo "Unsupported agent-browser target: $OS/$ARCH" >&2; exit 1 ;; esac
   case "$ASSET" in
-    agent-browser-darwin-arm64) ASSET_SHA256=8168b86ab5d94be8f670992dfe4fe1445016518a864b48bda105e64142e7cbf9 ;;
-    agent-browser-darwin-x64) ASSET_SHA256=787cb40e086a188d0bb13ff29a99a0b2380aff3aa5e8600b8f8131a0b98ca69c ;;
-    agent-browser-linux-arm64) ASSET_SHA256=690c02d952de8497bba4f8cc58b59acbf27dc27b346755869b518f4b411c7f40 ;;
-    agent-browser-linux-musl-arm64) ASSET_SHA256=eafeca9ca0fdb2fa2aa60c4554723348c739656b0ddba0d82ff654d4d33311b1 ;;
-    agent-browser-linux-musl-x64) ASSET_SHA256=993d462f4dcfc19860d93a6521a452eba4502bfc449fe0120303c2ccb998e675 ;;
-    agent-browser-linux-x64) ASSET_SHA256=a54b765192db774666f0513fa8b545a298753b6f29e73bcdf4a1e78f18e7c0e1 ;;
-    agent-browser-win32-x64.exe) ASSET_SHA256=a6a9a3654c41ee19c05961b73489db98cff9eae88a77436986df08a7a7a73786 ;;
+    agent-browser-darwin-arm64) ASSET_SHA256=bdd665cddefcc61488e0ffe383d7aee33d47b7a6b5b36dc75ae10d1e827826f7 ;;
+    agent-browser-darwin-x64) ASSET_SHA256=4696167af4c90394c1cd1da78d461f39bd074d3e0d686ac57cf67b29e28b2171 ;;
+    agent-browser-linux-arm64) ASSET_SHA256=dcdab91ae7ce8ee3bd6a189e3e5ce41b8f713e4b07c25cb18506b984960cd224 ;;
+    agent-browser-linux-musl-arm64) ASSET_SHA256=d219949cf44801cc9146fd346849970d858458eec8f49bcfe53c475f7c392fb3 ;;
+    agent-browser-linux-musl-x64) ASSET_SHA256=2f546d64dcf5faca94b8b98effa78233ffe25de1d7b78c8392ac444e6e9858b3 ;;
+    agent-browser-linux-x64) ASSET_SHA256=5eff2baaabb337ec728e4571ccfb228ad1fb6babce529fcaf7a6062fcdec6087 ;;
+    agent-browser-win32-x64.exe) ASSET_SHA256=191a4a04bed6fbecc0260eb0fe73f1ab3779a9595bb74e414606b4f57a0ff120 ;;
   esac
   AGENT_BROWSER_BIN="$TOOL_DIR/$ASSET"
   if [ ! -x "$AGENT_BROWSER_BIN" ]; then
@@ -115,8 +115,8 @@ if ($onPath) { $AgentBrowser = $onPath.Source }
 else {
   $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
   if ($arch -notin 'X64','Arm64') { throw "Unsupported agent-browser Windows architecture: $arch" }
-  $pinnedVersion = 'v0.38.2'
-  $expectedSha256 = 'a6a9a3654c41ee19c05961b73489db98cff9eae88a77436986df08a7a7a73786'
+  $pinnedVersion = 'v0.45.0'
+  $expectedSha256 = '191a4a04bed6fbecc0260eb0fe73f1ab3779a9595bb74e414606b4f57a0ff120'
   $toolDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "agent-tools/agent-browser/$pinnedVersion"
   New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
   $AgentBrowser = Join-Path $toolDir 'agent-browser-win32-x64.exe'
